@@ -1,6 +1,3 @@
-import fs from 'fs';
-import os from 'os';
-import path from 'path';
 import request from 'supertest';
 
 // The global limiter in app/setup.ts allows 100 requests per 15 minutes and IP.
@@ -12,24 +9,11 @@ jest.mock('../../services/database', () => ({
   dbAll: jest.fn(),
 }));
 
+// The SQLite store opens its file asynchronously and throws from a callback on
+// failure, which would crash whichever suite runs next. Sessions are irrelevant here.
+jest.mock('connect-sqlite3', () => (session: { MemoryStore: unknown }) => session.MemoryStore);
+
 describe('health checks and global rate limit', () => {
-  let dataDir: string;
-  const previousDatabasePath = process.env.DATABASE_PATH;
-
-  beforeAll(() => {
-    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'alarm-messenger-health-'));
-    process.env.DATABASE_PATH = path.join(dataDir, 'test.db');
-  });
-
-  afterAll(() => {
-    if (previousDatabasePath === undefined) {
-      delete process.env.DATABASE_PATH;
-    } else {
-      process.env.DATABASE_PATH = previousDatabasePath;
-    }
-    fs.rmSync(dataDir, { recursive: true, force: true });
-  });
-
   it('never rate limits /health while other routes stay limited', async () => {
     const { createConfiguredApp } = await import('../../app/setup');
     const { app } = createConfiguredApp();
