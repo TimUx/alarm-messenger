@@ -89,7 +89,7 @@ class ApiService {
         Uri.parse('$_baseUrl/emergencies/$id'),
         headers: {
           'Content-Type': 'application/json',
-          if (deviceToken != null) 'X-Device-Token': deviceToken,
+          'X-Device-Token': ?deviceToken,
         },
       );
 
@@ -109,7 +109,7 @@ class ApiService {
         Uri.parse('$_baseUrl/emergencies'),
         headers: {
           'Content-Type': 'application/json',
-          if (deviceToken != null) 'X-Device-Token': deviceToken,
+          'X-Device-Token': ?deviceToken,
         },
       );
 
@@ -140,7 +140,7 @@ class ApiService {
         Uri.parse('$_baseUrl/emergencies/$emergencyId/responses'),
         headers: {
           'Content-Type': 'application/json',
-          if (deviceToken != null) 'X-Device-Token': deviceToken,
+          'X-Device-Token': ?deviceToken,
         },
         body: jsonEncode({
           'deviceId': deviceId,
@@ -214,7 +214,7 @@ class ApiService {
         Uri.parse('$_baseUrl/devices/$deviceId/details'),
         headers: {
           'Content-Type': 'application/json',
-          if (deviceToken != null) 'X-Device-Token': deviceToken,
+          'X-Device-Token': ?deviceToken,
         },
       );
 

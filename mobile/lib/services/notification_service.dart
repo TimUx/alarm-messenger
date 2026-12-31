@@ -35,7 +35,7 @@ class NotificationService {
       );
 
       await _notifications.initialize(
-        initSettings,
+        settings: initSettings,
         onDidReceiveNotificationResponse: (details) {
           developer.log(
             'Notification tapped: ${details.payload}',
@@ -139,10 +139,10 @@ class NotificationService {
 
       // Use incrementing ID so multiple emergencies can be shown
       await _notifications.show(
-        _notificationId++,
-        title,
-        body,
-        details,
+        id: _notificationId++,
+        title: title,
+        body: body,
+        notificationDetails: details,
         payload: payload,
       );
 
@@ -164,6 +164,6 @@ class NotificationService {
   }
 
   static Future<void> cancel(int id) async {
-    await _notifications.cancel(id);
+    await _notifications.cancel(id: id);
   }
 }

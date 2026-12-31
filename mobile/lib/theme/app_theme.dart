@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Central Material 3 themes for Alarm Messenger (alarm red seed).
 class AppTheme {
