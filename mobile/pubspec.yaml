@@ -25,7 +25,7 @@ dependencies:
   
   # QR Code
   mobile_scanner: ^6.0.0
-  permission_handler: ^11.3.1
+  permission_handler: ^13.1.1
   
   # Audio/Alarm
   audioplayers: ^6.1.0
