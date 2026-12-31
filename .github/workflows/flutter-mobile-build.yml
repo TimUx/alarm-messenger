@@ -38,7 +38,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -74,7 +74,7 @@ jobs:
           tar -czf alarm-messenger-linux-x64.tar.gz bundle
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: alarm-messenger-linux-x64
           path: mobile/build/linux/x64/release/alarm-messenger-linux-x64.tar.gz
@@ -89,10 +89,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: "temurin"
           java-version: "17"
@@ -118,7 +118,7 @@ jobs:
         run: flutter build apk --debug
 
       - name: Upload Debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-debug-apk
           path: mobile/build/app/outputs/flutter-apk/app-debug.apk
@@ -147,7 +147,7 @@ jobs:
 
       - name: Upload Release APK
         if: env.ANDROID_SIGNING_READY == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-release-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
@@ -165,7 +165,7 @@ jobs:
 
       - name: Upload Release AAB
         if: env.ANDROID_SIGNING_READY == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-release-aab
           path: mobile/build/app/outputs/bundle/release/app-release.aab
@@ -180,7 +180,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -253,7 +253,7 @@ jobs:
 
       - name: Upload iOS IPA (signed)
         if: env.SIGNING_CONFIGURED == 'true' && success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: alarm-messenger-signed.ipa
           path: mobile/build/ios/ipa/*.ipa
@@ -261,7 +261,7 @@ jobs:
       
       - name: Upload iOS IPA (unsigned for AltStore)
         if: env.SIGNING_CONFIGURED != 'true' && success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: alarm-messenger-unsigned.ipa
           path: mobile/alarm-messenger-unsigned.ipa
@@ -269,7 +269,7 @@ jobs:
 
       - name: Upload IPA to TestFlight
         if: env.SIGNING_CONFIGURED == 'true' && inputs.upload_to_testflight
-        uses: apple-actions/upload-testflight-build@v3
+        uses: apple-actions/upload-testflight-build@v5
         with:
           app-path: mobile/build/ios/ipa/*.ipa
           issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
