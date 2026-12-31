@@ -138,7 +138,7 @@ Erforderliche Berechtigungen (AndroidManifest.xml):
 Die iOS-Konfiguration befindet sich in `ios/Runner/Info.plist`:
 
 - **Bundle Identifier**: `com.alarmmessenger`
-- **Deployment Target**: iOS 12.0+
+- **Deployment Target**: iOS 15.0+
 
 Erforderliche Berechtigungen:
 - NSCameraUsageDescription (Kamera-Zugriff für QR-Code Scanner)

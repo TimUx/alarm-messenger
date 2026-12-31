@@ -86,8 +86,8 @@ flutter build appbundle --release
 
 ### iOS (nur macOS)
 ```bash
-# Dependencies installieren
-cd ios && pod install && cd ..
+# Fehlende Xcode-Projektdateien erzeugen
+flutter create --org com.alarmmessenger --platforms=ios .
 
 # Debug Build
 flutter build ios --debug
@@ -168,13 +168,11 @@ flutter build apk --debug
 
 ### iOS Build Probleme
 
-**Pod Install Fehler:**
+**Reste eines älteren CocoaPods-Setups:** Die iOS-Plugins werden per Swift Package Manager eingebunden, ein Podfile ist nicht mehr nötig.
 ```bash
-cd ios
-rm Podfile.lock
-rm -rf Pods
-pod install --repo-update
-cd ..
+rm -rf ios/Pods ios/Podfile ios/Podfile.lock
+flutter clean
+flutter pub get
 ```
 
 **Xcode Build Fehler:**

@@ -354,7 +354,7 @@ cd mobile
 flutter pub get
 
 # Für iOS (nur auf macOS)
-cd ios && pod install && cd ..
+flutter create --org com.alarmmessenger --platforms=ios . # erzeugt fehlende Xcode-Projektdateien
 flutter run
 
 # Für Android
