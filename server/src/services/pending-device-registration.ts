@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import QRCode from 'qrcode';
 import { dbRun } from './database';
-import { signRegistrationInvite } from './registration-invite';
+import { registrationInviteExpiresAt, signRegistrationInvite } from './registration-invite';
 
 export interface PendingRegistrationResult {
   id: string;
@@ -24,7 +24,7 @@ export async function createPendingRegistrationDevice(): Promise<PendingRegistra
 
   const id = crypto.randomUUID();
   const registeredAt = new Date().toISOString();
-  const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
+  const expiresAt = registrationInviteExpiresAt();
 
   await dbRun(
     `INSERT INTO devices (

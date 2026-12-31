@@ -2,6 +2,7 @@ import express, { Application } from 'express';
 import request from 'supertest';
 import sqlite3 from 'sqlite3';
 import session from 'express-session';
+import jwt from 'jsonwebtoken';
 
 const dbHolder: { db: sqlite3.Database | null } = { db: null };
 
@@ -31,6 +32,7 @@ jest.mock('qrcode', () => ({
   toDataURL: jest.fn().mockResolvedValue('data:image/png;base64,test'),
 }));
 
+import { dbGet, dbRun } from '../services/database';
 import deviceRoutes from '../routes/devices';
 import registrationPublicRouter from '../routes/registration-public';
 
@@ -181,6 +183,32 @@ describe('POST /api/devices/registration-token/email', () => {
     expect(res.status).toBe(200);
     expect(res.body.deviceToken).toBe(dt);
     expect(res.body.email.sent).toBe(false);
+  });
+
+  it('extends the pending device expiry to match the reissued invite', async () => {
+    const agent = request.agent(app);
+    await agent.post('/test/login-admin').send({});
+    const gen = await agent
+      .post('/api/devices/registration-token')
+      .set('X-CSRF-Token', 'test-csrf-token')
+      .send({});
+    const dt = gen.body.deviceToken as string;
+    const soon = new Date(Date.now() + 60 * 1000).toISOString();
+    await dbRun('UPDATE devices SET registration_expires_at = ? WHERE device_token = ?', [soon, dt]);
+
+    const res = await agent
+      .post('/api/devices/registration-token/email')
+      .set('X-CSRF-Token', 'test-csrf-token')
+      .send({ email: 'reissue@example.com', deviceToken: dt });
+    expect(res.status).toBe(200);
+
+    const inviteJwt = new URL(res.body.registrationLink).searchParams.get('token')!;
+    const { exp } = jwt.decode(inviteJwt) as { exp: number };
+    const row = await dbGet<{ registration_expires_at: string }>(
+      'SELECT registration_expires_at FROM devices WHERE device_token = ?',
+      [dt],
+    );
+    expect(new Date(row!.registration_expires_at).getTime()).toBeGreaterThanOrEqual(exp * 1000);
   });
 
   it('returns 404 when reusing unknown device token', async () => {

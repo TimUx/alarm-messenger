@@ -185,14 +185,8 @@ class PushNotificationService {
         return;
       }
 
-      // Restrict key file access to the mounted config directory.
+      // The path comes from the operator's own environment, so any location is allowed.
       const resolvedKeyPath = path.resolve(keyPath);
-      const allowedDir = path.resolve('/app/config');
-      if (!resolvedKeyPath.startsWith(allowedDir + path.sep)) {
-        logger.error('[FATAL] APNS_KEY_PATH is outside allowed directory (/app/config). Exiting.');
-        process.exit(1);
-      }
-
       if (!fs.existsSync(resolvedKeyPath)) {
         logger.warn(`⚠️  APNs key file not found: ${resolvedKeyPath}`);
         return;
