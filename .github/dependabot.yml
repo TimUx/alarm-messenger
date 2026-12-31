@@ -1,22 +1,49 @@
 version: 2
 updates:
+  # Node.js-Server (server/package.json)
   - package-ecosystem: "npm"
-    directory: "/"
+    directory: "/server"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    pull-request-branch-name:
+      separator: "/"
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Flutter-App (mobile/pubspec.yaml)
+  - package-ecosystem: "pub"
+    directory: "/mobile"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    pull-request-branch-name:
+      separator: "/"
+    groups:
+      pub-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Android-Build der App (mobile/android/*.gradle)
+  - package-ecosystem: "gradle"
+    directory: "/mobile/android"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5
     pull-request-branch-name:
       separator: "/"
 
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    open-pull-requests-limit: 5
-    pull-request-branch-name:
-      separator: "/"
-
+  # Basis-Images (server/Dockerfile, server/Dockerfile.dev)
   - package-ecosystem: "docker"
+    directory: "/server"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    pull-request-branch-name:
+      separator: "/"
+
+  # Images in docker-compose.yml (nginx, caddy)
+  - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
       interval: "daily"
@@ -24,10 +51,14 @@ updates:
     pull-request-branch-name:
       separator: "/"
 
-  - package-ecosystem: "composer"
+  # Actions in .github/workflows
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5
     pull-request-branch-name:
       separator: "/"
+    groups:
+      github-actions:
+        patterns: ["*"]

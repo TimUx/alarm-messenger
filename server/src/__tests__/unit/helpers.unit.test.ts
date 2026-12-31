@@ -2,6 +2,9 @@ import {
   sanitizeGroupsInput,
   parseListPagination,
   buildEmergencyListQueries,
+  mapParticipants,
+  mapResponses,
+  EmergencyResponseJoinRow,
 } from '../../routes/emergencies/helpers';
 import {
   parseDevicesPagination,
@@ -36,6 +39,58 @@ describe('helpers unit tests', () => {
       expect(q.countQuery).toContain('emergency_number = ?');
       expect(q.countQuery).not.toContain('active = 1');
       expect(q.countParams).toEqual(['E-100']);
+    });
+  });
+
+  describe('emergencies/helpers – lists and responses', () => {
+    it('treats empty group input as no groups', () => {
+      expect(sanitizeGroupsInput(null)).toBeNull();
+      expect(sanitizeGroupsInput('   ')).toBeNull();
+      expect(sanitizeGroupsInput(' , ,')).toBeNull();
+    });
+
+    it('rejects more than 50 groups', () => {
+      const groups = Array.from({ length: 51 }, (_, i) => `G${i}`).join(',');
+      expect(() => sanitizeGroupsInput(groups)).toThrow('TOO_MANY_GROUPS');
+    });
+
+    it('restricts list queries to active emergencies unless inactive are included', () => {
+      const activeOnly = buildEmergencyListQueries(false);
+      expect(activeOnly.countQuery).toContain('active = 1');
+      expect(activeOnly.dataQuery).toContain('active = 1');
+      expect(activeOnly.countParams).toEqual([]);
+
+      const all = buildEmergencyListQueries(true);
+      expect(all.countQuery).not.toContain('WHERE');
+      expect(all.dataQuery).not.toContain('WHERE');
+
+      const filtered = buildEmergencyListQueries(false, 'E-1');
+      expect(filtered.dataQuery).toContain('active = 1 AND emergency_number = ?');
+      expect(filtered.countParams).toEqual(['E-1']);
+    });
+
+    it('maps response rows to API objects', () => {
+      const row = {
+        id: 'r1',
+        emergency_id: 'e1',
+        device_id: 'd1',
+        platform: 'ios',
+        responded_at: '2026-01-01T00:00:00.000Z',
+        participating: 0,
+        first_name: 'Max',
+        last_name: 'Mustermann',
+      } as EmergencyResponseJoinRow;
+
+      expect(mapResponses([row])[0]).toMatchObject({
+        id: 'r1',
+        emergencyId: 'e1',
+        deviceId: 'd1',
+        platform: 'ios',
+        participating: false,
+        respondedAt: '2026-01-01T00:00:00.000Z',
+      });
+      expect(mapResponses([{ ...row, participating: 1 }])[0].participating).toBe(true);
+      expect(mapParticipants([row])[0]).toMatchObject({ id: 'r1', deviceId: 'd1', platform: 'ios' });
     });
   });
 

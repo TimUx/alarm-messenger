@@ -134,7 +134,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
         throw const FormatException('Ungültige Registrierungs-URL');
       }
       return ApiService.resolveRegistrationInvite(
-        serverOrigin: urlHit.origin,
+        serverOrigin: registrationServerBase(urlHit),
         inviteToken: jwt,
       );
     }
@@ -226,7 +226,7 @@ class _RegistrationScreenState extends State<RegistrationScreen>
       if (urlHit != null) {
         final jwt = urlHit.queryParameters['token']!;
         payload = await ApiService.resolveRegistrationInvite(
-          serverOrigin: urlHit.origin,
+          serverOrigin: registrationServerBase(urlHit),
           inviteToken: jwt,
         );
       } else if (looksLikeInviteJwt(raw)) {

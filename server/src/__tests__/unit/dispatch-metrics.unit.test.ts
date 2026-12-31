@@ -36,6 +36,18 @@ describe('dispatch-metrics unit', () => {
     expect(snapshot.outbox).toEqual({ pending: 2, delivered: 5, failed: 1 });
   });
 
+  it('aggregates ntfy escalation metrics', async () => {
+    dbGetMock.mockResolvedValue(undefined);
+    const metrics = await import('../../services/dispatch-metrics');
+
+    await metrics.recordNtfyEscalationMetrics({ stage2Triggered: 2, ntfySuccess: 1, ntfyFailed: 1 });
+    await metrics.recordNtfyEscalationMetrics({ stage2Triggered: 1, ntfySuccess: 1, ntfyFailed: 0 });
+
+    const snapshot = await metrics.getDispatchMetricsSnapshot();
+    expect(snapshot.delivery).toMatchObject({ ntfyStage2Triggered: 3, ntfySuccess: 2, ntfyFailed: 1 });
+    expect(snapshot.outbox).toEqual({ pending: 0, delivered: 0, failed: 0 });
+  });
+
   it('falls back to zeroed outbox metrics when DB query fails', async () => {
     dbGetMock.mockRejectedValue(new Error('db unavailable'));
     const metrics = await import('../../services/dispatch-metrics');

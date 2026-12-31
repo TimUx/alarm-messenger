@@ -106,12 +106,14 @@ function applySessionMiddleware(app: Application, sessionSecret: string, isProdu
   }));
 }
 
-function applyRoutes(app: Application) {
-  app.use(registrationPublicRouter);
-
+function applyHealthRoute(app: Application) {
   app.get('/health', (req, res) => {
     res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
   });
+}
+
+function applyRoutes(app: Application) {
+  app.use(registrationPublicRouter);
 
   app.get('/admin', (req, res) => {
     res.redirect('/admin/login.html');
@@ -139,6 +141,9 @@ export function createConfiguredApp(): AppSetupResult {
 
   applySecurityMiddleware(app);
   app.use(cors(getCorsOptions()));
+  // Registered before the global limiter so frequent load balancer / container
+  // probes never receive 429 and trigger false-unhealthy restarts.
+  applyHealthRoute(app);
   app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));

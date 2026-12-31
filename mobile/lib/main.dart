@@ -12,6 +12,7 @@ import 'screens/registration_screen.dart';
 import 'services/notification_service.dart';
 import 'services/storage_service.dart';
 import 'services/websocket_service.dart';
+import 'utils/registration_payload.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -85,7 +86,7 @@ class _AlarmMessengerAppState extends State<AlarmMessengerApp> with WidgetsBindi
         final token = uri.queryParameters['token']!;
         if (token.isNotEmpty) {
           appState.setPendingRegistrationInvite(
-            server: uri.origin,
+            server: registrationServerBase(uri),
             token: token,
           );
         }

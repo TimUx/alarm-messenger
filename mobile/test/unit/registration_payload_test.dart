@@ -37,6 +37,31 @@ void main() {
     });
   });
 
+  group('registrationServerBase', () {
+    String base(String url) => registrationServerBase(Uri.parse(url));
+
+    test('returns origin for links at the root', () {
+      expect(
+        base('https://alarm.example/register?token=a.b.c'),
+        'https://alarm.example',
+      );
+    });
+
+    test('keeps path prefix and port', () {
+      expect(
+        base('https://host.example:8443/ff/alarm/register?token=a.b.c'),
+        'https://host.example:8443/ff/alarm',
+      );
+    });
+
+    test('strips only the last segment, case-insensitively', () {
+      expect(
+        base('https://host.example/register/Register?token=a.b.c'),
+        'https://host.example/register',
+      );
+    });
+  });
+
   group('looksLikeInviteJwt', () {
     test('detects three segments', () {
       expect(looksLikeInviteJwt('a.b.c'), isTrue);

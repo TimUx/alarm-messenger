@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import QRCode from 'qrcode';
-import { signRegistrationInvite } from '../services/registration-invite';
+import { registrationInviteExpiresAt, signRegistrationInvite } from '../services/registration-invite';
 import rateLimit from 'express-rate-limit';
 import { dbRun, dbGet, dbAll } from '../services/database';
 import { verifyToken, verifyAdmin, verifySession, AuthRequest, DeviceRequest, verifyDeviceToken, generateDeviceToken } from '../middleware/auth';
@@ -105,6 +105,11 @@ router.post(
         const registrationData = { token: existingDeviceToken, serverUrl };
         const qrCodeDataUrl = await QRCode.toDataURL(JSON.stringify(registrationData));
         const registrationInviteToken = signRegistrationInvite(existingDeviceToken, serverUrl);
+        // The reissued invite is valid for the full lifetime again, so the pending row must be too.
+        await dbRun(
+          'UPDATE devices SET registration_expires_at = ? WHERE id = ? AND active = 0',
+          [registrationInviteExpiresAt(), row.id],
+        );
         const registrationLink = `${serverUrl}/register?token=${encodeURIComponent(registrationInviteToken)}`;
         pending = {
           id: row.id,

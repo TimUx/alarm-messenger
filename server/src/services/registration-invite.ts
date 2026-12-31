@@ -3,6 +3,14 @@ import { decodeSecret, resolveSecret } from '../utils/secrets';
 
 const INVITE_TYP = 'device-registration-invite';
 
+/** Lifetime of an invite; applies to both the JWT and the pending device row. */
+const INVITE_TTL_SECONDS = 48 * 60 * 60;
+
+/** Value for `devices.registration_expires_at` matching a freshly signed invite. */
+export function registrationInviteExpiresAt(): string {
+  return new Date(Date.now() + INVITE_TTL_SECONDS * 1000).toISOString();
+}
+
 function inviteSecret(): string {
   return resolveSecret('JWT_SECRET')
     || decodeSecret(process.env.API_SECRET_KEY)
@@ -14,7 +22,7 @@ export function signRegistrationInvite(deviceToken: string, serverUrl: string): 
   return jwt.sign(
     { typ: INVITE_TYP, deviceToken, serverUrl },
     inviteSecret(),
-    { expiresIn: '48h', algorithm: 'HS256' },
+    { expiresIn: INVITE_TTL_SECONDS, algorithm: 'HS256' },
   );
 }
 

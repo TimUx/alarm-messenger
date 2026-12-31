@@ -36,6 +36,16 @@ Uri? parseRegistrationHttpUrl(String raw) {
   return u;
 }
 
+/// Server base URL of a registration link, keeping a reverse-proxy path prefix:
+/// `https://host/alarm/register?token=…` → `https://host/alarm`.
+String registrationServerBase(Uri link) {
+  final prefix = link.path.replaceFirst(
+    RegExp(r'/register$', caseSensitive: false),
+    '',
+  );
+  return '${link.origin}$prefix';
+}
+
 /// Parses QR/raw text: `{"serverUrl":"...","token":"..."}` or `serverUrl|token`.
 RegistrationPayload parseRegistrationPayload(String code) {
   final trimmed = code.trim();
