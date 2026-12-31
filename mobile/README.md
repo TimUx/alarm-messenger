@@ -33,8 +33,7 @@ Eine plattformübergreifende mobile App für das Alarm Messenger System, entwick
 
 ### Voraussetzungen
 
-- Flutter SDK 3.41.7 oder höher (Dart 3.10+, z. B. wegen `app_links` ^7)
-- Dart 3.5.0 oder höher
+- Flutter SDK 3.50.4 oder höher (enthält Dart 3.13+, z. B. wegen `material_ui`)
 - Android Studio / Xcode (für native Entwicklung)
 - Java 17+ (für Android)
 
@@ -139,7 +138,7 @@ Erforderliche Berechtigungen (AndroidManifest.xml):
 Die iOS-Konfiguration befindet sich in `ios/Runner/Info.plist`:
 
 - **Bundle Identifier**: `com.alarmmessenger`
-- **Deployment Target**: iOS 12.0+
+- **Deployment Target**: iOS 15.0+
 
 Erforderliche Berechtigungen:
 - NSCameraUsageDescription (Kamera-Zugriff für QR-Code Scanner)
