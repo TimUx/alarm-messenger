@@ -29,7 +29,7 @@ dependencies:
   
   # Audio/Alarm
   audioplayers: ^6.1.0
-  flutter_local_notifications: ^18.0.1
+  flutter_local_notifications: ^23.2.0
   
   # Utilities
   intl: ^0.19.0
