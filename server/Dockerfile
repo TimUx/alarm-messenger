@@ -1,5 +1,5 @@
 # Stage 1: Builder
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 RUN apk add --no-cache python3 make g++
 WORKDIR /app
 COPY package*.json tsconfig.json ./
@@ -9,7 +9,7 @@ COPY public ./public
 RUN npm run build
 
 # Stage 2: Production
-FROM node:20-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
