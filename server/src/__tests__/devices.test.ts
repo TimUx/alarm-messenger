@@ -6,7 +6,9 @@ import jwt from 'jsonwebtoken';
 
 const dbHolder: { db: sqlite3.Database | null } = { db: null };
 
-jest.mock('express-rate-limit', () => () => (_req: unknown, _res: unknown, next: () => void) => next());
+jest.mock('express-rate-limit', () => ({
+  rateLimit: () => (_req: unknown, _res: unknown, next: () => void) => next(),
+}));
 
 jest.mock('../services/database', () => ({
   dbRun: (sql: string, params: any[] = []): Promise<void> =>

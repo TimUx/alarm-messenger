@@ -2,7 +2,7 @@ import connectSqlite3 from 'connect-sqlite3';
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import session from 'express-session';
 import path from 'path';
 import pinoHttp from 'pino-http';

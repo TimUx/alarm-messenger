@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import QRCode from 'qrcode';
 import { registrationInviteExpiresAt, signRegistrationInvite } from '../services/registration-invite';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { dbRun, dbGet, dbAll } from '../services/database';
 import { verifyToken, verifyAdmin, verifySession, AuthRequest, DeviceRequest, verifyDeviceToken, generateDeviceToken } from '../middleware/auth';
 import { Device } from '../models/types';
