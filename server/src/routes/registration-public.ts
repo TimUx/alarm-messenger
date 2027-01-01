@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { verifyRegistrationInvite } from '../services/registration-invite';
 
 const router = Router();
