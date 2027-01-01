@@ -342,7 +342,7 @@ router.get('/', verifySession, async (req: Request, res: Response) => {
 // Get a specific device
 router.get('/:id', verifyDeviceToken, async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     if (!ensureAuthenticatedDeviceAccess(req, id)) {
       res.status(403).json({ error: 'Access denied' });
       return;
@@ -371,7 +371,7 @@ router.get('/:id', verifyDeviceToken, async (req: Request, res: Response) => {
 // Get device details with full group information
 router.get('/:id/details', verifyDeviceToken, async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     if (!ensureAuthenticatedDeviceAccess(req, id)) {
       res.status(403).json({ error: 'Access denied' });
       return;
@@ -409,7 +409,7 @@ router.get('/:id/details', verifyDeviceToken, async (req: Request, res: Response
 // Get QR code for a specific device (always generated on-the-fly)
 router.get('/:id/qr-code', verifyDeviceToken, async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     if (!ensureAuthenticatedDeviceAccess(req, id)) {
       res.status(403).json({ error: 'Access denied' });
       return;

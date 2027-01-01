@@ -422,7 +422,7 @@ router.put('/devices/:id', verifySession, verifyAdmin, async (req: AuthRequest, 
 // Get ntfy provisioning data for a specific device (admin only)
 router.get('/devices/:id/ntfy-config', verifySession, verifyAdmin, async (req: AuthRequest, res: Response) => {
   try {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const baseUrl = (process.env.NTFY_BASE_URL || '').replace(/\/$/, '');
 
     if (!baseUrl) {
@@ -455,7 +455,7 @@ router.get('/devices/:id/ntfy-config', verifySession, verifyAdmin, async (req: A
 // Send a test ntfy message for a specific device (admin only)
 router.post('/devices/:id/ntfy-test', verifySession, verifyAdmin, async (req: AuthRequest, res: Response) => {
   try {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const cooldownKey = `${req.userId ?? 'unknown'}:${id}`;
     const nowMs = Date.now();
     const lastSentMs = ntfyTestThrottle.get(cooldownKey) ?? 0;

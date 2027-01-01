@@ -18,7 +18,7 @@
 
 ## Voraussetzungen
 
-- Node.js 18 oder höher
+- Node.js 22 oder höher
 - npm oder yarn
 - SQLite3 (in Abhängigkeiten enthalten)
 

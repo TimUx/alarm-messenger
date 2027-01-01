@@ -147,6 +147,12 @@ export function createConfiguredApp(): AppSetupResult {
   app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
+  // Express 5 leaves req.body undefined when no body was parsed. Handlers destructure it
+  // and answer missing fields with 400, so keep an empty object as the default.
+  app.use((req, _res, next) => {
+    req.body ??= {};
+    next();
+  });
   app.use(pinoHttp({ logger }));
   applySessionMiddleware(app, sessionSecret, isProduction);
   applyRoutes(app);
