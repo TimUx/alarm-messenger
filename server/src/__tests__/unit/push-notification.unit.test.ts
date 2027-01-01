@@ -10,7 +10,8 @@ jest.mock('@parse/node-apn', () => ({
   },
   Notification: jest.fn(),
 }));
-jest.mock('firebase-admin', () => ({}));
+jest.mock('firebase-admin/app', () => ({ cert: jest.fn(), initializeApp: jest.fn() }));
+jest.mock('firebase-admin/messaging', () => ({ getMessaging: jest.fn() }));
 jest.mock('../../services/database', () => ({ dbRun: jest.fn() }));
 jest.mock('../../utils/logger', () => ({
   __esModule: true,
