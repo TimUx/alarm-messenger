@@ -71,7 +71,7 @@ Wir haben einen **Hybrid-Ansatz** implementiert, der beide Welten kombiniert:
 
 1. **Neue Dependencies**:
    ```json
-   "firebase-admin": "^12.0.0",  // Für FCM
+   "firebase-admin": "^14.7.0",  // Für FCM
    "apn": "^2.2.0"                // Für APNs
    ```
 

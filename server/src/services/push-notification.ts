@@ -21,7 +21,8 @@
  * - APNS_PRODUCTION: Set to 'true' for production APNs environment
  */
 
-import * as admin from 'firebase-admin';
+import { cert, initializeApp } from 'firebase-admin/app';
+import { getMessaging } from 'firebase-admin/messaging';
 import { Provider, Notification } from '@parse/node-apn';
 import fs from 'fs';
 import path from 'path';
@@ -152,8 +153,8 @@ class PushNotificationService {
 
       const serviceAccount = JSON.parse(fs.readFileSync(resolvedPath, 'utf8'));
 
-      admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
+      initializeApp({
+        credential: cert(serviceAccount),
       });
 
       this.fcmEnabled = true;
@@ -249,7 +250,7 @@ class PushNotificationService {
         token: fcmToken,
       };
 
-      await retryWithBackoff(() => admin.messaging().send(message), isFcmTransient);
+      await retryWithBackoff(() => getMessaging().send(message), isFcmTransient);
       logger.info({ token: fcmToken.substring(0, 20) }, 'FCM notification sent');
       return true;
     } catch (error: any) {
@@ -400,7 +401,7 @@ class PushNotificationService {
           },
         };
         const result = await retryWithBackoff<FcmMulticastResult>(
-          () => admin.messaging().sendEachForMulticast(message),
+          () => getMessaging().sendEachForMulticast(message),
           isFcmTransient,
         );
         successCount += result.successCount;
