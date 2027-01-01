@@ -4,7 +4,7 @@ import { createConfiguredApp } from './app/setup';
 import { startRuntime, shutdownRuntime } from './app/lifecycle';
 import logger from './utils/logger';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const { app, port } = createConfiguredApp();
 

@@ -18,7 +18,7 @@
 
 ## Prerequisites
 
-- Node.js 18 or higher
+- Node.js 22 or higher
 - npm or yarn
 - SQLite3 (included in dependencies)
 

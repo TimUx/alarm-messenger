@@ -152,11 +152,11 @@ adb --version
 
 ### Schritt 5: Node.js installieren
 
-**Node.js 18 oder höher über NodeSource installieren:**
+**Node.js 22 oder höher über NodeSource installieren:**
 
 ```bash
-# Node.js 20 LTS
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+# Node.js 22 LTS
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
@@ -510,7 +510,7 @@ sudo apt install -y openjdk-11-jdk
 sudo snap install android-studio --classic
 
 # 3. Node.js installieren
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
 # 4. Projekt klonen und Dependencies installieren

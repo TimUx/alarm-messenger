@@ -297,7 +297,7 @@ QR-Codes werden in der Datenbank gespeichert und können jederzeit erneut abgeru
 ### Voraussetzungen
 
 - **Docker & Docker Compose** (empfohlen) ODER
-- **Node.js 18+** und npm/yarn für native Installation
+- **Node.js 22+** und npm/yarn für native Installation
 - Für Mobile App Entwicklung:
   - Flutter SDK 3.50.4+ (Dart 3.13+; required by `material_ui`)
   - Xcode (iOS)
