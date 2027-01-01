@@ -87,5 +87,11 @@
     "ts-jest": "^29.4.16",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
+  },
+  "overrides": {
+    "connect-sqlite3": {
+      "sqlite3": "$sqlite3"
+    },
+    "node-forge": "^1.7.0"
   }
 }
