@@ -274,6 +274,18 @@ sudo systemctl status alarm-messenger
 
 ## HTTPS/SSL Setup
 
+### Tell the server about the reverse proxy
+
+When the server runs behind a reverse proxy, set this in `.env`:
+
+```env
+TRUST_PROXY=1
+```
+
+The value is the number of proxies in front of the server, or a comma-separated list of their addresses or subnets (e.g. `172.18.0.0/16`). Without it all devices share a single request limit, and admin logins over HTTPS fail in production.
+
+Port 3000 must then not be reachable from outside, otherwise clients can fake their address and bypass the limit. In `docker-compose.yml`, bind it to the local machine: `"127.0.0.1:3000:3000"`. Without a reverse proxy leave `TRUST_PROXY` empty.
+
 ### Using Nginx as Reverse Proxy
 
 Install Nginx:
@@ -294,6 +306,8 @@ server {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
         proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_cache_bypass $http_upgrade;
     }
 }

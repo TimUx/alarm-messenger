@@ -21,6 +21,7 @@ services:
       - SESSION_SECRET=${SESSION_SECRET:-}
       - SESSION_SECRET_FILE=/run/secrets/session_secret
       - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      - TRUST_PROXY=${TRUST_PROXY:-}
     volumes:
       - alarm-messenger-data:/app/data
       - ./server/logs:/app/logs

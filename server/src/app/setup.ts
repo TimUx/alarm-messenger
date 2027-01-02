@@ -15,6 +15,7 @@ import registrationPublicRouter from '../routes/registration-public';
 import { decodeSecret } from '../utils/secrets';
 import { errorHandler } from '../middleware/errorHandler';
 import logger from '../utils/logger';
+import { applyTrustProxy } from './trust-proxy';
 
 export interface AppSetupResult {
   app: Application;
@@ -136,6 +137,8 @@ export function createConfiguredApp(): AppSetupResult {
   validateSessionAndServerConfiguration(isProduction, sessionSecret);
 
   const app: Application = express();
+  // Must come before the rate limiters and the session, both rely on it.
+  applyTrustProxy(app);
   const parsedPort = Number(process.env.PORT || 3000);
   const port = Number.isFinite(parsedPort) ? parsedPort : 3000;
 
