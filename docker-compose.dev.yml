@@ -17,6 +17,7 @@ services:
       - API_SECRET_KEY=${API_SECRET_KEY:-dev-secret-key}
       - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret}
       - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      - TRUST_PROXY=${TRUST_PROXY:-}
     volumes:
       # Mount source code for hot reload
       - ./server/src:/app/src

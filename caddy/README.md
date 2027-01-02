@@ -81,6 +81,10 @@ Der Server ist dann verfügbar unter `http://localhost:80`
 
 Caddy holt automatisch ein Let's Encrypt Zertifikat und konfiguriert HTTPS!
 
+### Server auf den Proxy einstellen
+
+Setzen Sie in der `.env` `TRUST_PROXY=1`, damit der Server die Adressen der Clients erkennt und Anfragelimits pro Gerät gelten. Details: [docs/SETUP.md](../docs/SETUP.md).
+
 ## Features
 
 ### WebSocket-Unterstützung
