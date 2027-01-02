@@ -1,3 +1,5 @@
+# Projekt pausiert: Limit 0 stoppt Versions-PRs, Sicherheitsupdates laufen weiter.
+# Zum Fortsetzen open-pull-requests-limit wieder auf 5 setzen.
 version: 2
 updates:
   # Node.js-Server (server/package.json)
@@ -5,7 +7,7 @@ updates:
     directory: "/server"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     pull-request-branch-name:
       separator: "/"
     groups:
@@ -17,7 +19,7 @@ updates:
     directory: "/mobile"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     pull-request-branch-name:
       separator: "/"
     groups:
@@ -29,7 +31,7 @@ updates:
     directory: "/mobile/android"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     pull-request-branch-name:
       separator: "/"
 
@@ -38,7 +40,7 @@ updates:
     directory: "/server"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     pull-request-branch-name:
       separator: "/"
 
@@ -47,7 +49,7 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     pull-request-branch-name:
       separator: "/"
 
@@ -56,7 +58,7 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     pull-request-branch-name:
       separator: "/"
     groups:
