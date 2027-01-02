@@ -1,5 +1,10 @@
 # Alarm Messenger System
 
+> [!IMPORTANT]
+> **Projekt pausiert (Stand: Januar 2027)**
+>
+> Derzeit steht keine Entwicklungsumgebung für Apple (iOS) und Android zur Verfügung. Die mobilen Apps können deshalb nicht gebaut werden, und an diesem Repository wird aktuell nicht weitergearbeitet.
+
 Ein vollständiges Alarmierungssystem für Feuerwehren und Rettungsdienste mit Echtzeit-Push-Benachrichtigungen, Rückmeldefunktion und umfangreicher Verwaltung.
 
 ## 📋 Inhaltsverzeichnis
